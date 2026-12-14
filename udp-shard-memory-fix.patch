@@ -1,0 +1,13 @@
+--- /home/hatch/workspace/royal-glory-v3/br_engine.py	2026-12-12 17:23:05.000000000 +0000
++++ /tmp/royal-fix/br_engine.py	2026-12-12 23:13:39.926696321 +0000
+@@ -116,8 +116,8 @@
+ START_MATCH_INTERVAL = 0.015
+ NEW_MATCH_DELAY = 0
+ MAX_CONCURRENT_MATCHES = 0
+-ENABLE_UDP_SHARDING = True
+-UDP_SHARD_WORKERS = min(6, max(2, os.cpu_count() or 4))
++ENABLE_UDP_SHARDING = os.environ.get('ENABLE_UDP_SHARDING', '1') == '1'
++UDP_SHARD_WORKERS = max(1, int(os.environ.get('UDP_SHARD_WORKERS', '1')))
+ MAX_MATCH_DURATION = 2400
+ MATCH_IDLE_TIMEOUT = 60.0
+ MATCH_GAME_IDLE_TIMEOUT = 90.0
